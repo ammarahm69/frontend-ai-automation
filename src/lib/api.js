@@ -16,7 +16,9 @@ api.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       sessionStorage.removeItem('sales_crm_access_token');
-      if (window.location.pathname !== '/login') window.location.assign('/login');
+      if (window.location.pathname.startsWith('/admin') && window.location.pathname !== '/admin/login') {
+        window.location.assign('/admin/login');
+      }
     }
     return Promise.reject(error);
   },

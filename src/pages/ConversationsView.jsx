@@ -3,7 +3,7 @@ import { Avatar, Button, Empty, Input, Pagination, Select, Skeleton, Tag, Typogr
 import { CheckOutlined, SearchOutlined, StopOutlined, UserOutlined } from '@ant-design/icons';
 import api, { getApiError } from '../lib/api.js';
 
-const { Title, Text, Paragraph } = Typography;
+const { Title, Text } = Typography;
 
 function initials(value) {
   const name = value?.trim() || 'Guest';
@@ -79,14 +79,6 @@ export default function ConversationsView() {
   return (
     <div className="conversations-page">
       {contextHolder}
-      <div className="page-heading conversation-page-heading">
-        <div>
-          <span className="eyebrow">CUSTOMER MESSAGES</span>
-          <Title level={2}>Conversations</Title>
-          <Paragraph>Read customer chats, review linked leads, and close conversations when they are complete.</Paragraph>
-        </div>
-      </div>
-
       <section className="conversation-workspace">
         <aside className="conversation-list-pane">
           <div className="conversation-list-header">

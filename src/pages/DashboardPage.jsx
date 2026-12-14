@@ -51,6 +51,7 @@ import { useAuth } from '../auth/AuthProvider.jsx';
 
 const ConversationsView = lazy(() => import('./ConversationsView.jsx'));
 const AnalyticsView = lazy(() => import('./AnalyticsView.jsx'));
+const FollowupsView = lazy(() => import('./FollowupsView.jsx'));
 
 const { Header, Sider, Content } = Layout;
 const { Title, Text, Paragraph } = Typography;
@@ -356,6 +357,7 @@ export default function DashboardPage() {
           items={[
             { key: 'leads', icon: <UserOutlined />, label: 'Leads' },
             { key: 'conversations', icon: <MessageOutlined />, label: 'Conversations' },
+            { key: 'followups', icon: <MailOutlined />, label: 'Email approvals' },
             { key: 'analytics', icon: <LineChartOutlined />, label: 'Analytics' },
           ]}
         />
@@ -388,7 +390,7 @@ export default function DashboardPage() {
             />
             <span className="breadcrumb-root">Workspace</span>
             <span className="breadcrumb-separator">/</span>
-            <strong>{activePage === 'leads' ? 'Leads' : activePage === 'conversations' ? 'Conversations' : 'Analytics'}</strong>
+            <strong>{activePage === 'leads' ? 'Leads' : activePage === 'conversations' ? 'Conversations' : activePage === 'followups' ? 'Email approvals' : 'Analytics'}</strong>
           </div>
           <div className="header-right">
             <span className="header-date">{new Intl.DateTimeFormat('en', { weekday: 'short', month: 'short', day: 'numeric' }).format(new Date())}</span>
@@ -490,6 +492,8 @@ export default function DashboardPage() {
           </>
           ) : activePage === 'conversations' ? (
             <Suspense fallback={<div className="section-loading"><span>Loading conversations…</span></div>}><ConversationsView /></Suspense>
+          ) : activePage === 'followups' ? (
+            <Suspense fallback={<div className="section-loading"><span>Loading email approvals…</span></div>}><FollowupsView /></Suspense>
           ) : (
             <Suspense fallback={<div className="section-loading"><span>Loading analytics…</span></div>}><AnalyticsView /></Suspense>
           )}

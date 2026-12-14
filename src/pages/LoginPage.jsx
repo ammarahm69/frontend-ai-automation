@@ -16,7 +16,7 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await login(values.email, values.password);
-      navigate('/', { replace: true });
+      navigate('/admin', { replace: true });
     } catch (error) {
       message.error(getApiError(error, 'Sign in failed. Check your email and password.'));
     } finally {
