@@ -407,17 +407,6 @@ export default function DashboardPage() {
         <Content className="dashboard-content">
           {activePage === 'leads' ? (
           <>
-          <div className="page-heading">
-            <div>
-              <span className="eyebrow">YOUR SALES PIPELINE</span>
-              <Title level={2}>Leads</Title>
-              <Paragraph>See who is ready for a conversation and keep every opportunity moving.</Paragraph>
-            </div>
-            <Space className="heading-actions">
-              <Button type="primary" icon={<PlusOutlined />} onClick={openCreate}>Add lead</Button>
-            </Space>
-          </div>
-
           <Row gutter={[16, 16]} className="summary-row">
             <Col xs={12} xl={6}><SummaryCard label="Total leads" value={stats.total} hint="in pipeline" icon={<UserAddOutlined />} tone="green" loading={statsLoading} /></Col>
             <Col xs={12} xl={6}><SummaryCard label="Hot leads" value={stats.hot} hint="ready to engage" icon={<FireOutlined />} tone="orange" loading={statsLoading} /></Col>
@@ -431,7 +420,10 @@ export default function DashboardPage() {
                 <Title level={4}>All leads</Title>
                 <Text type="secondary">Review, prioritize, and update your customer pipeline.</Text>
               </div>
-              <span className="leads-count-pill"><span /> {stats.total} total</span>
+              <Space className="leads-card-heading-actions" size={10}>
+                <span className="leads-count-pill"><span /> {stats.total} total</span>
+                <Button type="primary" icon={<PlusOutlined />} onClick={openCreate}>Add lead</Button>
+              </Space>
             </div>
             <div className="table-toolbar">
               <Input

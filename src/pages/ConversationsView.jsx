@@ -3,7 +3,7 @@ import { Avatar, Button, Empty, Input, Pagination, Select, Skeleton, Tag, Typogr
 import { CheckOutlined, SearchOutlined, StopOutlined, UserOutlined } from '@ant-design/icons';
 import api, { getApiError } from '../lib/api.js';
 
-const { Title, Text } = Typography;
+const { Title, Text, Paragraph } = Typography;
 
 function initials(value) {
   const name = value?.trim() || 'Guest';

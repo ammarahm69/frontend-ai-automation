@@ -138,8 +138,6 @@ button, input { font: inherit; }
 .page-heading .eyebrow { margin-bottom: 8px; }
 .page-heading h2.ant-typography { margin: 0 0 4px; color: #22342a; font-size: 29px; font-weight: 680; letter-spacing: -.05em; }
 .page-heading p.ant-typography { margin: 0; color: #7a8980; font-size: 12px; }
-.heading-actions .ant-btn { height: 38px; padding: 0 15px; border-radius: 9px; font-size: 11px; font-weight: 650; }
-.heading-actions .ant-btn-primary { box-shadow: 0 5px 12px rgb(54 107 87 / 15%); }
 
 /* Overview stats and table */
 .summary-row { margin-bottom: 18px; }
@@ -158,6 +156,11 @@ button, input { font: inherit; }
 .leads-card { border: 1px solid #e9eeea; border-radius: 13px; box-shadow: 0 2px 8px rgb(38 61 46 / 2%); }
 .leads-card .ant-card-body { padding: 0; }
 .leads-card-heading { display: flex; align-items: center; justify-content: space-between; padding: 21px 22px 17px; }
+.leads-card-heading-actions { flex-wrap: wrap; justify-content: flex-end; }
+.leads-card-heading-actions .ant-btn { height: 34px; padding: 0 12px; border-radius: 8px; font-size: 10px; font-weight: 650; box-shadow: 0 4px 10px rgb(54 107 87 / 13%); }
+.followup-table-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 13px 20px; border-bottom: 1px solid #edf0ed; }
+.followup-table-toolbar .ant-select { font-size: 10px; }
+.followup-table-toolbar .ant-btn { height: 32px; border-radius: 8px; font-size: 10px; }
 .leads-card-heading h4.ant-typography { margin: 0 0 4px; color: #2c3b32; font-size: 15px; font-weight: 680; letter-spacing: -.02em; }
 .leads-card-heading .ant-typography-secondary { font-size: 10px; }
 .leads-count-pill { display: flex; align-items: center; gap: 7px; padding: 6px 9px; border: 1px solid #e6ede7; border-radius: 20px; color: #748278; background: #fbfcfb; font-size: 9px; font-weight: 650; }
@@ -361,13 +364,14 @@ button, input { font: inherit; }
   .page-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
   .page-heading h2.ant-typography { font-size: 25px; }
   .page-heading p.ant-typography { max-width: 420px; line-height: 1.6; }
-  .heading-actions { width: 100%; }
-  .heading-actions .ant-btn { flex: 1; }
   .summary-row { margin-bottom: 14px; }
   .summary-card .ant-card-body { padding: 13px; }
   .summary-hint { font-size: 8px; }
   .summary-card .ant-statistic-content { font-size: 21px; }
-  .leads-card-heading { align-items: flex-start; padding: 17px 15px 14px; }
+  .leads-card-heading { align-items: flex-start; gap: 12px; padding: 17px 15px 14px; }
+  .leads-card-heading-actions { gap: 7px !important; }
+  .followup-table-toolbar { justify-content: space-between; padding: 11px 13px; }
+  .followup-table-toolbar .ant-select { flex: 1; }
   .table-toolbar { padding: 0 14px 13px; }
   .lead-search { width: 100%; }
   .filter-select { min-width: 0; flex: 1; }
@@ -396,6 +400,8 @@ button, input { font: inherit; }
   .header-account > .anticon { display: none; }
   .summary-hint { display: none; }
   .summary-card-top { margin-bottom: 7px; }
+  .leads-card-heading { flex-wrap: wrap; }
+  .leads-card-heading-actions { width: 100%; justify-content: space-between; }
   .leads-card-heading .ant-typography-secondary { display: block; max-width: 215px; line-height: 1.5; }
   .leads-count-pill { gap: 5px; padding: 5px 7px; font-size: 8px; }
   .table-footer { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 10px; }

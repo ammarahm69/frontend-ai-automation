@@ -187,18 +187,6 @@ export default function FollowupsView() {
   return (
     <>
       {contextHolder}
-      <div className="page-heading">
-        <div>
-          <span className="eyebrow">CUSTOMER FOLLOW-UP</span>
-          <Title level={2}>Email approvals</Title>
-          <Paragraph>Review each qualified-lead email draft. Nothing is sent until an admin approves it.</Paragraph>
-        </div>
-        <Space>
-          <Select allowClear placeholder="All statuses" value={status} onChange={(value) => { setStatus(value); setPage(1); }} options={statusOptions} style={{ width: 190 }} />
-          <Button icon={<ReloadOutlined />} onClick={loadFollowups}>Refresh</Button>
-        </Space>
-      </div>
-
       <Alert
         type="info"
         showIcon
@@ -209,6 +197,10 @@ export default function FollowupsView() {
       />
 
       <Card bordered={false} className="leads-card">
+        <div className="followup-table-toolbar">
+          <Select allowClear placeholder="All statuses" value={status} onChange={(value) => { setStatus(value); setPage(1); }} options={statusOptions} style={{ width: 190 }} />
+          <Button icon={<ReloadOutlined />} onClick={loadFollowups}>Refresh</Button>
+        </div>
         <Table
           rowKey="id"
           columns={columns}
